@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Elephant Animation</title>
+    <style>
+:root {
+    --bg--color: #fef6bb;
+    --elephant-color: #d3e1ea;
+    --elephant-border-color: #093c45;
+    --elephant-shadow-color: #fa9698;
+}
+body {
+   height: 100%;
+    background: var(--bg--color);
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+.elephant {
+    margin: 8em auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.head {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--elephant-color);
+    z-index: 5;
+    border: 10px solid var(--elephant-border-color);
+    box-shadow: inset 6px 5px 0 1px #fff,
+                inset -4px -4px 0 4px #9fc6cd;
+                z-index: 4;
+}
+.ear{ height: 250px;
+     width: 250px;
+    top: 6px;
+     background: var(--elephant-color);
+     border: 10px solid var(--elephant-border-color); 
+     box-shadow: inset 0px 4px 0 1px #fff,
+    inset 0px -9px 0 1px #9fc6cd,
+      
+    }
+.ear.left{
+    
+        border-radius: 40% 50%;
+    
+}
+.ear.right{
+    border-radius: 50% 40%;
+}
+.ear.left:after,
+        .ear.right:after{
+            content:"";
+            position: absolute;
+            height: 180px;
+            width: 180px;
+            background: var(--elephant-shadow-color);
+            border-radius: 40% 50%;
+            top: 45px;
+        }
+
+        .ear.left:after{
+            border-radius:40% 50%;
+            left: 67px;
+
+        }
+        .ear.right:after{
+            border-radius: 50% 40%;
+            right: 67px;
+        }
+
+        .eye{
+            height: 25px;
+            width: 25px;
+            top: 150px;
+            border-radius: 50%;
+            background: var(--elephant-border-color);
+            position: absolute;
+            z-index: 6;
+
+        }
+        .eye.left{
+            left: 180px;
+
+        }
+        .eye.right{
+            right:180px;
+        }
+        .eye:after{
+            content:"";
+            position: absolute;
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background: #fff;
+            top: 2px;
+            left: 4px;
+        }
+        .eye:before{
+            content:"";
+            position: absolute;
+            height: 25px;
+            width: 35px;
+            border-radius: 50%;
+            background: var(--elephant-shadow-color);
+            top: 40px;
+
+
+
+        }
+        .eye.left:before{
+            left:-20px;
+        }
+        .eye.right:before{
+            right: -20px
+        }
+        .nose{
+            width: 80px;
+            height: 150px;
+            background: var(--elephant-color);
+            position: absolute;
+            z-index: 6;
+            border-left: 10px solid var(--elephant-border-color);
+            border-right: 10px solid var(--elephant-border-color);
+            border-bottom:10px solid var(--elephant-border-color);
+            top: 230px;
+            box-shadow: inset -5px -4px 0 1px #fff,
+                        0px 3px 0 3px #9fc6cd;
+                        border-radius: 0% 0% 30% 100%;
+                        animation: long ease-in-out 3s infinite;
+
+        }
+        @keyframes long{
+            0%{
+                height: 100px;
+            }
+            40%{
+                height: 200px;
+            }
+        }
+        .body{
+            width: 300px;
+            height: 270px;
+            background: var(--elephant-color) ;
+            border: 10px solid var(--elephant-border-color);
+            position: absolute;
+            z-index: -1;
+            top: 200px;
+            border-radius: 45% 45% 30% 30%;
+            box-shadow: inset -11px 18px 0px 0px #9fc6cd;
+        }
+        .leg{
+            width: 125px;
+            height: 30px;
+            background: var(--elephant-shadow-color);
+            position: absolute;
+            top: 450px;
+            z-index: 5;
+            border-left: 10px solid var(--elephant-border-color);
+            border-right: 10px solid var(--elephant-border-color);
+            border-top:10px solid var(--elephant-border-color);
+        }
+        .leg:after,
+                .leg:before{
+                    width: 80px;
+                    height: 53px;
+                    position: absoulte;
+                    content: "";
+                    top: -20px;
+                    background :var(--elephant-color);
+                    border-left: 10px solid var(--elephant-border-color);
+                    border-right: 10px solid var(--elephant-border-color);
+                    border-bottom:10px solid var(--elephant-border-color);
+                    border-radius: 0% 0% 40% 40%;
+                    box-shadow: inset 0px -8px 0px 0px #9fc6cd;
+
+
+                }
+                .leg:before{
+                    left: -50px;
+                }
+                .leg:after{
+                    right: -50px;
+                }
+                .shadow{
+                    width: 400px;
+                    height: 53px;
+                    bottom: -241px;
+                    border-radius: 50%;
+                    z-index: -2;
+                    position: absolute;
+                    background-color: var(--elephant-border-color);;
+
+                }
+    </style>
+</head>
+<body>
+    <div class="elephant">
+        <div class="head"></div>
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="eye left"></div> 
+        <div class="eye right"></div> 
+        <div class="nose"></div> 
+        <div class="body"></div> 
+        <div class="leg"></div> 
+        <div class="shadow"></div>
+    </div>
+</body>
+</html>
